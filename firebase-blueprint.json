@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "Channel": {
+      "title": "Channel",
+      "description": "Public creator channel profile with subscriber and view metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of channel owner" },
+        "handle": { "type": "string", "description": "Unique @handle" },
+        "displayName": { "type": "string", "description": "Public creator display name" },
+        "bio": { "type": "string", "description": "Channel bio" },
+        "avatarUrl": { "type": "string", "description": "Avatar URL" },
+        "bannerUrl": { "type": "string", "description": "Banner URL" },
+        "country": { "type": "string", "description": "Creator country code or name" },
+        "primaryLanguage": { "type": "string", "description": "Primary broadcast language" },
+        "subscriberCount": { "type": "integer", "description": "Total subscribers" },
+        "totalViews": { "type": "integer", "description": "Total channel views" },
+        "monetizationEnabled": { "type": "boolean", "description": "Whether creator monetization is active" },
+        "estimatedEarningsUsd": { "type": "number", "description": "Estimated creator earnings in USD" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"], "description": "Moderation status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["ownerId", "handle", "displayName", "subscriberCount", "totalViews", "monetizationEnabled", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account PII and global accessibility preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "preferredCurrency": { "type": "string" },
+        "timezone": { "type": "string" },
+        "preferredQuality": { "type": "string", "enum": ["auto", "1080p", "720p", "480p", "360p"] },
+        "subtitlesEnabled": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "preferredLanguage", "preferredCurrency", "timezone", "preferredQuality", "subtitlesEnabled", "role", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription to a creator channel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelAvatarUrl": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "channelId", "channelName", "notificationsEnabled", "createdAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Saved video or movie/series in user watchlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mediaId": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["video", "movie", "series"] },
+        "title": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mediaId", "mediaType", "title", "createdAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "Playback progress and watch history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mediaId": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["video", "movie", "series"] },
+        "title": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "progressMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "seasonNumber": { "type": "integer" },
+        "episodeNumber": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mediaId", "mediaType", "title", "progressMs", "durationMs", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-created video playlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoIds": { "type": "array" },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "videoIds", "publicVisible", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "notificationType": { "type": "string", "enum": ["live", "upload", "subscriber", "system"] },
+        "targetId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "notificationType", "readFlag", "createdAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Creator-uploaded video or vertical Short.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorAvatarUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array" },
+        "country": { "type": "string" },
+        "language": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "shortFormat": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["published", "private", "removed"] },
+        "viewsCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "dislikesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "title", "category", "tags", "country", "language", "videoUrl", "durationSec", "shortFormat", "visibility", "viewsCount", "likesCount", "dislikesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or reply on a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "authorId", "authorName", "text", "likesCount", "createdAt"]
+    },
+    "CatalogMedia": {
+      "title": "CatalogMedia",
+      "description": "Licensed SammyStream movie or television series.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "synopsis": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["movie", "series"] },
+        "genres": { "type": "array" },
+        "cast": { "type": "array" },
+        "country": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "rating": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "posterUrl": { "type": "string" },
+        "backdropUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "audioLanguages": { "type": "array" },
+        "subtitleLanguages": { "type": "array" },
+        "licenseHolder": { "type": "string" },
+        "licenseStatus": { "type": "string", "enum": ["licensed", "archived"] },
+        "featured": { "type": "boolean" },
+        "seasonsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "synopsis", "mediaType", "genres", "cast", "country", "releaseYear", "rating", "durationMinutes", "streamUrl", "audioLanguages", "subtitleLanguages", "licenseHolder", "licenseStatus", "featured", "seasonsCount", "createdAt", "updatedAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live broadcast or scheduled creator stream.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorAvatarUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "country": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "playbackUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["live", "scheduled", "ended", "moderated"] },
+        "viewerCount": { "type": "integer" },
+        "reactionsCount": { "type": "integer" },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "title", "category", "country", "status", "viewerCount", "reactionsCount", "createdAt", "updatedAt"]
+    },
+    "LiveChatMessage": {
+      "title": "LiveChatMessage",
+      "description": "Real-time chat or reaction inside a live stream.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "message": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["chat", "reaction"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamId", "senderId", "senderName", "message", "messageType", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted content or live stream moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["video", "live_stream", "channel", "comment"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "targetTitle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Content discovery category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "displayOrder", "active", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrator role registry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Public creator channels."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII and user settings."
+    },
+    "/users_private/{userId}/subscriptions/{channelId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User channel subscriptions."
+    },
+    "/users_private/{userId}/watchlist/{mediaId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User saved videos and movie/series watchlist."
+    },
+    "/users_private/{userId}/watch_history/{mediaId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "User watch history and playback resume progress."
+    },
+    "/users_private/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "User video playlists."
+    },
+    "/users_private/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notifications."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Uploaded videos and Shorts."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments and replies on videos."
+    },
+    "/catalog/{mediaId}": {
+      "schema": { "$ref": "#/entities/CatalogMedia" },
+      "description": "Licensed SammyStream movies and TV series."
+    },
+    "/live_streams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Live and scheduled creator streams."
+    },
+    "/live_streams/{streamId}/chat/{messageId}": {
+      "schema": { "$ref": "#/entities/LiveChatMessage" },
+      "description": "Real-time live stream chat and reactions."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation reports."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Global content categories."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SammyStream",
+  "description": "Watch. Stream. Create. Connect. Global video streaming, movies, TV series, and live broadcasting platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
